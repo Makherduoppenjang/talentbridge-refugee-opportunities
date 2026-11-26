@@ -1,0 +1,6 @@
+{
+  "name": "TalentBridge",
+  "description": "Unlocking Displaced Talent, Connecting Skills to Opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,469 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized platform administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Verified administrator email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "CandidateProfile": {
+      "title": "CandidateProfile",
+      "description": "Private candidate profile, portfolio, and uploaded credential metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the candidate."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Candidate full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200,
+          "description": "Candidate email address."
+        },
+        "countryOfOrigin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "currentCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "educationLevel": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "professionalField": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "yearsExperience": {
+          "type": "number"
+        },
+        "skills": {
+          "type": "array",
+          "description": "Technical skills (max 30)."
+        },
+        "softSkills": {
+          "type": "array",
+          "description": "Soft skills (max 20)."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "cvFileName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "cvSummary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "experiences": {
+          "type": "array",
+          "description": "Work experience entries (max 20)."
+        },
+        "projects": {
+          "type": "array",
+          "description": "Portfolio project entries (max 20)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["candidate"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "countryOfOrigin",
+        "currentCountry",
+        "educationLevel",
+        "professionalField",
+        "yearsExperience",
+        "skills",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Credential, practical evidence, and assessment verification record.",
+      "type": "object",
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "candidateName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Certificate", "Practical Evidence", "Skills Assessment", "Qualification Review"]
+        },
+        "issuer": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "evidenceSummary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "documentName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "assessmentScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Not Submitted", "Pending Review", "Under Assessment", "Verified"]
+        },
+        "reviewerNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "candidateId",
+        "candidateName",
+        "title",
+        "category",
+        "issuer",
+        "evidenceSummary",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Opportunity": {
+      "title": "Opportunity",
+      "description": "Job, internship, fellowship, remote, or volunteer opportunity listing.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "field": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "employmentType": {
+          "type": "string",
+          "enum": ["Full-time", "Remote", "Internship", "Fellowship", "Volunteer", "Contract"]
+        },
+        "experienceRequired": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "requiredSkills": {
+          "type": "array"
+        },
+        "deadline": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "isSampleListing": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "organization",
+        "location",
+        "country",
+        "field",
+        "employmentType",
+        "experienceRequired",
+        "requiredSkills",
+        "deadline",
+        "description",
+        "isSampleListing",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Candidate job application record.",
+      "type": "object",
+      "properties": {
+        "opportunityId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "opportunityTitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "candidateName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "coverNote": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Shortlisted", "Interviewing", "Placed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "opportunityId",
+        "opportunityTitle",
+        "organization",
+        "candidateId",
+        "candidateName",
+        "coverNote",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Mentor": {
+      "title": "Mentor",
+      "description": "Industry mentor profile available for career guidance.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "sector": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "languages": {
+          "type": "array"
+        },
+        "expertise": {
+          "type": "array"
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "availability": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "role",
+        "organization",
+        "sector",
+        "country",
+        "languages",
+        "expertise",
+        "bio",
+        "availability",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MentorshipRequest": {
+      "title": "MentorshipRequest",
+      "description": "Candidate mentorship connection request.",
+      "type": "object",
+      "properties": {
+        "mentorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "mentorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "candidateName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Accepted", "Completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "mentorId",
+        "mentorName",
+        "candidateId",
+        "candidateName",
+        "topic",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted administrator records."
+    },
+    "/candidates/{userId}": {
+      "schema": { "$ref": "#/entities/CandidateProfile" },
+      "description": "Private candidate profiles and uploaded document metadata."
+    },
+    "/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Skills and qualification verification submissions."
+    },
+    "/opportunities/{opportunityId}": {
+      "schema": { "$ref": "#/entities/Opportunity" },
+      "description": "Publicly browsable employment and fellowship listings."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/Application" },
+      "description": "Candidate applications linked to opportunities."
+    },
+    "/mentors/{mentorId}": {
+      "schema": { "$ref": "#/entities/Mentor" },
+      "description": "Publicly browsable mentor directory."
+    },
+    "/mentorshipRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/MentorshipRequest" },
+      "description": "Mentorship requests submitted by candidates."
+    }
+  }
+}
